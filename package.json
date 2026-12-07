@@ -1,0 +1,22 @@
+{
+  "name": "codealpha-social-media",
+  "version": "1.0.0",
+  "description": "Commons — A clean, editorial community & social media platform built with pure HTML, CSS, Vanilla JS and built-in Node.js modules (Zero npm install required) for CodeAlpha Task 2.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "social-media",
+    "html-css-js",
+    "nodejs",
+    "zero-dependency",
+    "codealpha"
+  ],
+  "author": "CodeAlpha Intern",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

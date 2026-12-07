@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commons — Community Notes &amp; Discussions</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Top Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <a href="#/" class="brand" id="navBrand">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span class="brand-text">Commons</span>
+        </a>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-tagline">Field notes &amp; peer discussions</span>
+      </div>
+
+      <div class="search-box">
+        <svg class="icon-sm search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.75"></circle>
+          <path d="M13 13l4 4" stroke-linecap="round"></path>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search posts or members..."
+          aria-label="Search posts or members"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="masthead-actions" id="mastheadActions">
+        <!-- Populated by JS depending on auth state -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Three-Column Layout -->
+  <div class="shell">
+    <!-- Left Navigation Rail -->
+    <aside class="left-rail" aria-label="Primary navigation">
+      <nav class="side-nav">
+        <button type="button" class="nav-link active" data-view="all">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M3 5.5h14M3 10h14M3 14.5h10" stroke-linecap="round"></path>
+          </svg>
+          <span>All Notes</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view="following" id="navFollowingBtn">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+            <circle cx="7.5" cy="7" r="3"></circle>
+            <path d="M2.5 16c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3" stroke-linecap="round"></path>
+            <path d="M13.5 7.5h4M15.5 5.5v4" stroke-linecap="round"></path>
+          </svg>
+          <span>Following</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view="bookmarks" id="navBookmarksBtn">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.2L4.5 16.5v-12a1 1 0 0 1 1-1z" stroke-linejoin="round"></path>
+          </svg>
+          <span>Saved</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view="my-profile" id="navProfileBtn">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+            <circle cx="10" cy="7" r="3.2"></circle>
+            <path d="M4 16.5c.9-3 3.2-4.5 6-4.5s5.1 1.5 6 4.5" stroke-linecap="round"></path>
+          </svg>
+          <span>My Profile</span>
+        </button>
+      </nav>
+
+      <div class="rail-section">
+        <h2 class="rail-heading">Topics</h2>
+        <div class="topic-list" id="topicList">
+          <button type="button" class="topic-chip active" data-tag="all"># all-topics</button>
+          <button type="button" class="topic-chip" data-tag="engineering"># engineering</button>
+          <button type="button" class="topic-chip" data-tag="design"># design</button>
+          <button type="button" class="topic-chip" data-tag="craft"># craft</button>
+          <button type="button" class="topic-chip" data-tag="books"># books</button>
+          <button type="button" class="topic-chip" data-tag="notes"># notes</button>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <p>Commons Social &middot; v1.0</p>
+        <p class="muted-small">HTML, CSS, JS &amp; Native Node</p>
+      </div>
+    </aside>
+
+    <!-- Center Stream / Profile View -->
+    <main class="main-column" id="mainColumn">
+      <!-- Profile Header Banner (shown when viewing a user profile) -->
+      <section class="profile-sheet hidden" id="profileSheet" aria-label="Member profile"></section>
+
+      <!-- Post Composer (shown on feed views when signed in) -->
+      <section class="composer-card" id="composerSection" aria-label="Write a new note">
+        <!-- Rendered dynamically by app.js -->
+      </section>
+
+      <!-- Feed Header Bar -->
+      <div class="stream-header" id="streamHeader">
+        <div>
+          <h1 class="stream-title" id="streamTitle">Recent Notes</h1>
+          <p class="stream-subtitle" id="streamSubtitle">Chronological updates from everyone on Commons</p>
+        </div>
+        <button type="button" class="btn btn-quiet btn-sm hidden" id="clearFilterBtn">Reset filter</button>
+      </div>
+
+      <!-- Posts Feed Container -->
+      <div class="posts-list" id="postsList" aria-live="polite">
+        <div class="loading-state">Loading posts...</div>
+      </div>
+    </main>
+
+    <!-- Right Directory / Account Sidebar -->
+    <aside class="right-rail" aria-label="Community sidebar">
+      <!-- Quick Demo Account Switcher / Session Card -->
+      <section class="side-card" id="sessionCard">
+        <!-- Rendered dynamically -->
+      </section>
+
+      <!-- Suggested Members to Follow -->
+      <section class="side-card">
+        <div class="side-card-header">
+          <h2 class="side-card-title">Members to Follow</h2>
+        </div>
+        <div class="member-list" id="suggestedMembers">
+          <p class="muted-small">Loading directory...</p>
+        </div>
+      </section>
+
+      <!-- House Guidelines -->
+      <section class="side-card house-notes">
+        <h2 class="side-card-title">House Notes</h2>
+        <ol class="guidelines-list">
+          <li>Share practical notes, code learnings, or thoughtful questions.</li>
+          <li>Critique ideas generously; treat people with respect.</li>
+          <li>Chronological feeds only — no algorithmic bait.</li>
+        </ol>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Auth Modal (Sign In / Create Account) -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="authModalTitle" class="modal-title">Sign in to Commons</h2>
+        <button type="button" class="icon-close" id="closeAuthModal" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Create Account</button>
+      </div>
+
+      <form id="authForm" class="stack-form" novalidate>
+        <div class="form-error hidden" id="authError"></div>
+
+        <div class="field-group hidden" id="registerNameGroup">
+          <label for="authDisplayName">Full Name</label>
+          <input type="text" id="authDisplayName" placeholder="e.g. Rohan Verma" maxlength="50" />
+        </div>
+
+        <div class="field-group hidden" id="registerUsernameGroup">
+          <label for="authUsername">Username</label>
+          <input type="text" id="authUsername" placeholder="e.g. rohan_verma" maxlength="24" />
+        </div>
+
+        <div class="field-group" id="loginIdentifierGroup">
+          <label for="authIdentifier" id="authIdentifierLabel">Username or Email</label>
+          <input type="text" id="authIdentifier" placeholder="aarav_mehta or aarav@example.com" required />
+        </div>
+
+        <div class="field-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="At least 6 characters" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Sign In</button>
+      </form>
+
+      <div class="demo-login-box">
+        <p class="muted-small">Quick sign-in with seeded demo account:</p>
+        <div class="demo-chip-row">
+          <button type="button" class="demo-chip" data-demo-user="aarav_mehta">@aarav_mehta</button>
+          <button type="button" class="demo-chip" data-demo-user="naina_rao">@naina_rao</button>
+          <button type="button" class="demo-chip" data-demo-user="kabir_sen">@kabir_sen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-backdrop hidden" id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="editProfileTitle" class="modal-title">Edit Profile</h2>
+        <button type="button" class="icon-close" id="closeEditProfileModal" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="editProfileForm" class="stack-form">
+        <div class="form-error hidden" id="editProfileError"></div>
+
+        <div class="field-group">
+          <label for="editDisplayName">Display Name</label>
+          <input type="text" id="editDisplayName" maxlength="50" required />
+        </div>
+
+        <div class="field-group">
+          <label for="editBio">Short Bio</label>
+          <textarea id="editBio" rows="3" maxlength="240" placeholder="What are you working on or interested in?"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="editLocation">Location</label>
+            <input type="text" id="editLocation" maxlength="60" placeholder="City, Country" />
+          </div>
+          <div class="field-group">
+            <label for="editWebsite">Website</label>
+            <input type="text" id="editWebsite" maxlength="120" placeholder="yourdomain.com" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Monogram Color</label>
+          <div class="swatch-row" id="colorSwatches">
+            <button type="button" class="color-swatch" data-color="#2F5D50" style="background:#2F5D50" aria-label="Forest green"></button>
+            <button type="button" class="color-swatch" data-color="#8C4A32" style="background:#8C4A32" aria-label="Terracotta"></button>
+            <button type="button" class="color-swatch" data-color="#3A506B" style="background:#3A506B" aria-label="Slate blue"></button>
+            <button type="button" class="color-swatch" data-color="#6B4E3D" style="background:#6B4E3D" aria-label="Walnut brown"></button>
+            <button type="button" class="color-swatch" data-color="#4A5D23" style="background:#4A5D23" aria-label="Olive moss"></button>
+            <button type="button" class="color-swatch" data-color="#7A3E48" style="background:#7A3E48" aria-label="Muted burgundy"></button>
+          </div>
+          <input type="hidden" id="editAvatarColor" value="#2F5D50" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-quiet" id="cancelEditProfile">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
